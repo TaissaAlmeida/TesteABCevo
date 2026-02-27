@@ -3,21 +3,21 @@ describe('Validacoes do Sistema de Repositorios', () => {
     //Abre a pagina de detalhes do repositorio
     cy.visit('https://localhost:44329/')
 
-    //Acessa o primeiro repertorio da lista
+    //Acessa o primeiro repositorio da lista
     cy.get(':nth-child(2) > :nth-child(5) > a').click({ force:true })
     
-    //Verifica se dentro da pagina tem o campo do "Nome "do repositorio existe
+    //Verifica se dentro da pagina tem o campo do "Nome"
     cy.get('.body-content').should('include.text','Nome')
-    //Verifica se dentro da pagina tem o campo do "Descricao" do repositorio existe
+    //Verifica se dentro da pagina tem o campo do "Descricao" 
     cy.get('.body-content').should('include.text','Descrição')
-    //Verifica se dentro da pagina tem o campo do "Linguagem" do repositorio existe
+    //Verifica se dentro da pagina tem o campo do "Linguagem" 
     cy.get('.body-content').should('include.text','Linguagem')
-    //Verifica se dentro da pagina tem o campo do "Ultima Atualizacao" do repositoio existe
+    //Verifica se dentro da pagina tem o campo do "Ultima Atualizacao"
     cy.get('.body-content').should('include.text','Ultima Atualização')
 
-    // Verifica se dentro da página existe um campo com o nome "Proprietário".
-    // Não usei "should" para não quebrar o teste caso não encontre.
-    // Com "then", verifico o texto e exibo no log se foi encontrado ou não.
+    // Verifica se dentro da pagina existe um campo com o nome "Proprietario".
+    // Nao usei "should" para nao quebrar o teste caso nao encontre.
+    // Com "then", verifico o texto e exibo no log se foi encontrado ou nao.
     cy.get('.body-content').then(($proprietario) => {
       if ($proprietario.text().includes('Proprietário')) {
         cy.log('Proprietário encontrado.')
@@ -35,18 +35,18 @@ describe('Validacoes do Sistema de Repositorios', () => {
     cy.get(':nth-child(2) > a').click()
     //Seleciona o campo e escreve um nome de repositorio
     cy.get('[name="Result.Name"]').type('Calculadora')
-    //Clica no botão de "Buscar"
+    //Clica no botao de "Buscar"
     cy.get('.btn').click()
-    //Valida se o nopme do repositorios esta retornando corretamente
+    //Valida se o nome do repositorios esta retornando corretamente
     cy.get('.body-content').should('include.text','Calculadora')
 
     
     cy.get(':nth-child(2) > a').click()
     //Seleciona o campo e escreve um nome de repositorio
     cy.get('[name="Result.Name"]').type('node')
-    //Clica no botão de "Buscar"
+    //Clica no botao de "Buscar"
     cy.get('.btn').click()
-   //Valida se o nopme do repositorios esta retornando corretamente
+   //Valida se o nome do repositorio esta retornando corretamente
     cy.get('.body-content').should('include.text','node')
 
  })
@@ -56,29 +56,29 @@ describe('Validacoes do Sistema de Repositorios', () => {
     cy.visit('https://localhost:44329/Home/GetRepositorie')
     //Seleciona o campo e escreve um nome de repositorio
     cy.get('[name="Result.Name"]').type('javjsNode')
-    //Clica no botão de "Buscar"
+    //Clica no botao de "Buscar"
     cy.get('.btn').click()
-    //Confirma a menssagem de erro caso não seja encontrado  o repertorio
+    //Confirma a menssagem de erro caso nao seja encontrado  o Repositorio
     cy.get('.toast-message').contains('Não existe repositórios com esse nome')
 
   })
   
 
-  it('Valida o botão de  adicionar favorito', () => {
+  it('Valida o botao de  adicionar favorito', () => {
 
     cy.visit('https://localhost:44329/Home/DetailsRepository/27193779?Login=nodejs')
 
-    //Clica no botão "Marcar Como Favorito"
+    //Clica no botao "Marcar Como Favorito"
     cy.get('.btn').click()
     //Vai para a pagina "Favoritos"
     cy.get('.nav > :nth-child(3) > a').click()
     //Verefica se o repositorio foi favoritado
     cy.get('.body-content').should('include.text','node')
 
-    //Entra na pagina do "Detalhes do Repositório"   
+    //Entra na pagina do "Detalhes do Repositorio"   
     cy.visit('https://localhost:44329/Home/DetailsRepository/54604394?Login=andersonluisribeiro')
     
-    //Clica no botão "Marcar Como Favorito"
+    //Clica no botao "Marcar Como Favorito"
     cy.get('.btn').click()
     //Vai para a pagina "Favoritos"
     cy.get('.nav > :nth-child(3) > a').click()
